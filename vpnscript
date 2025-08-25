@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Prompt user for VPN credentials.
+read -p "Enter VPN Username: " username
+read -s -p "Enter VPN Password: " password
+# Save domain and server and static values
+domain="domain.com"
+server="IP:port"
+con=$(nmcli -t con show --active | grep 'wireless' | cut -d\: -f1)
+
+# Set DNS servers
+echo "Setting DNS servers..."
+nmcli con mod "$con" ipv4.dns "IP1 IP2 IP3"
+nmcli con mod "$con" ipv4.ignore-auto-dns yes
+nmcli con mod "$con" ipv6.ignore-auto-dns yes
+nmcli con down "$con"
+nmcli con up "$con"
+
+# Start VPN Connection
+echo "Starting VPN connection..."
+yes | netExtender \
+  -u $username \
+  -p $password \
+  -d $domain \
+  $server
+
+# Reset DNS servers
+echo "Resetting DNS servers..."
+nmcli con mod "$con" ipv4.ignore-auto-dns no
+nmcli con mod "$con" ipv6.ignore-auto-dns no
+nmcli con down "$con"
+nmcli con up "$con"
