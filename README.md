@@ -1,3 +1,4 @@
+# THIS IS JUST A GITHUB MIRROR. THE AUTHORITATIVE VERSION IS AT CODEBERG: https://codeberg.org/Shampan/bluefin-setup-scripts
 
 ## Installation
 
